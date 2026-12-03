@@ -22,10 +22,18 @@ Include, when you can:
 The fix ships as a new version of the integration, and the advisory is published
 once users can update.
 
+## How the integration handles your Culligan account
+
+- The e-mail and password of your Culligan Connect account are stored by Gladys
+  in the integration configuration, and sent only to the Culligan IoT cloud
+  (`uniapi.culliganiot.com`), over HTTPS.
+- The access and refresh tokens Culligan returns stay in memory: nothing is
+  written to disk, and neither the password nor the tokens are ever logged.
+
 ## Scope
 
 In scope: the code of this repository and the Docker image it publishes.
 
 Out of scope: Gladys Assistant itself (report to
 [GladysAssistant/Gladys](https://github.com/GladysAssistant/Gladys/security)) and
-the third-party services and APIs this integration talks to.
+the Culligan cloud services, apps and softeners (report to Culligan).

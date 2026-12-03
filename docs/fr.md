@@ -1,21 +1,67 @@
 # Culligan
 
-Intégration Culligan pour Gladys Assistant.
+Suivez et pilotez vos adoucisseurs d'eau Culligan depuis Gladys : niveau de sel, eau douce restante avant la prochaine régénération, consommation d'eau, mode vacances et bypass.
+
+L'intégration lit les adoucisseurs de votre compte **Culligan Connect** (Smart HE, Smart Modernity…) via le cloud Culligan, comme l'application mobile. L'adoucisseur n'a pas d'API locale : Gladys a besoin d'une connexion Internet, et l'adoucisseur doit être connecté au Wi-Fi.
 
 ## Installation
 
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
-2. Cherchez **Culligan** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+1. Installez d'abord l'adoucisseur dans l'application mobile **Culligan Connect** et vérifiez qu'il y affiche ses valeurs.
+2. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
+3. Cherchez **Culligan**, cliquez sur **Installer** et attendez que le conteneur démarre.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Ouvrez l'onglet **Configuration** de l'intégration :
 
-## Utilisation
+- **E-mail** et **Mot de passe** : ceux de votre compte Culligan Connect. Ils restent dans Gladys et ne sont envoyés qu'à Culligan.
+- **Unités de l'adoucisseur** : les adoucisseurs Culligan Connect envoient des gallons US, que l'intégration convertit en litres. Choisissez « Litres » seulement si les volumes affichés dans Gladys sont 3,8 fois trop grands.
+- **Alerte sel bas (%)** : seuil du déclencheur de scène « Niveau de sel bas » (20 % par défaut).
+- **Intervalle de rafraîchissement (s)** : fréquence de lecture des adoucisseurs (5 minutes par défaut, une minute minimum).
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Enregistrez, puis cliquez sur **Tester la connexion** : l'intégration liste les adoucisseurs trouvés. Ajoutez-les depuis l'onglet **Découverte**.
+
+## Appareils
+
+Chaque adoucisseur devient un appareil Gladys avec :
+
+| Fonctionnalité                                                      | Unité     |
+| ------------------------------------------------------------------- | --------- |
+| Eau douce restante (avant la prochaine régénération)                | L         |
+| Eau consommée aujourd'hui, moyenne par jour, total adouci           | L         |
+| Débit actuel                                                        | m³/h      |
+| Niveau de sel                                                       | %         |
+| Jours de sel restants, jours depuis la dernière régénération        | jours     |
+| Régénération cette nuit                                             | oui / non |
+| **Mode vacances** (pilotable)                                       | oui / non |
+| **Bypass** (pilotable : activé = bypass permanent, désactivé = fin) | oui / non |
+| Code d'erreur, dernière et prochaine régénération                   | texte     |
+
+Le badge de l'appareil indique si l'adoucisseur est connecté au cloud Culligan (« cloud ») ou non (« injoignable »).
+
+## Scènes et tableaux de bord
+
+**Déclencheurs de scène** (chacun peut être filtré sur un adoucisseur) :
+
+- **Niveau de sel bas** : le niveau de sel est passé sous le seuil d'alerte. Variables : niveau de sel, jours de sel restants.
+- **Régénération effectuée** : l'adoucisseur a enregistré une nouvelle régénération. Variables : date, total des régénérations.
+- **Mode changé** : l'adoucisseur est passé entre adoucissement, vacances et bypass depuis l'application Culligan ou l'appareil (un changement fait depuis Gladys ne le déclenche pas). Filtre sur le nouveau mode ; variables : nouveau et ancien mode.
+- **Erreur de l'adoucisseur** : l'adoucisseur signale un nouveau code d'erreur. Variable : le code.
+- **Adoucisseur en ligne / hors ligne** : l'adoucisseur a perdu ou retrouvé sa connexion au cloud Culligan.
+
+Les déclencheurs se déclenchent quand une valeur change entre deux rafraîchissements, jamais au démarrage.
+
+**Actions de scène** :
+
+- **Mode vacances de l'adoucisseur** : l'activer ou le désactiver.
+- **Activer le bypass de l'adoucisseur** : permanent (durée 0) ou de 1 à 90 minutes — pratique pour arroser le jardin avec de l'eau non traitée.
+- **Arrêter le bypass de l'adoucisseur**.
+- **Rafraîchir un adoucisseur** : le lit tout de suite et donne aux actions suivantes de la scène le niveau de sel, les jours de sel restants, l'eau douce restante, l'eau consommée aujourd'hui, le mode et la connexion.
+
+**Widget de tableau de bord « Adoucisseur Culligan »** : jauge de sel, eau douce restante et consommation du jour (en direct), le mode, la connexion, la prochaine et la dernière régénération et le code d'erreur, avec des boutons pour activer ou arrêter le mode vacances et le bypass (avec confirmation) et pour rafraîchir. Choisissez l'adoucisseur dans les réglages du widget, ou laissez vide pour afficher le premier.
 
 ## Aide
 
 Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/prohand/gladys-culligan/issues).
+
+Cette intégration n'est pas affiliée à Culligan. Elle utilise le même service cloud que l'application Culligan Connect, que Culligan peut modifier sans préavis.

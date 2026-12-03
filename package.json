@@ -2,7 +2,7 @@
   "name": "gladys-culligan",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Culligan water softeners integration for Gladys Assistant (Culligan Connect cloud).",
   "type": "module",
   "main": "index.js",
   "scripts": {

@@ -1,12 +1,14 @@
 # Culligan
 
-Adoucisseurs Culligan
+Monitor and control your Culligan water softeners from Gladys Assistant: salt level, soft water left, water use, regenerations, vacation mode and bypass — through the Culligan Connect cloud.
 
-_Intégration Culligan pour Gladys Assistant._
+_Suivez et pilotez vos adoucisseurs Culligan depuis Gladys Assistant._
+
+The Culligan IoT cloud API used here is the one of the Culligan Connect app, as documented by the Home Assistant integration [rewardone/homeassistant-culligan-water-softener](https://github.com/rewardone/homeassistant-culligan-water-softener). This project is not affiliated with Culligan.
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/prohand/gladys-culligan/issues).
+> Status: first version, tested against an in-memory Culligan cloud. Feedback from softener owners is welcome in the [issues](https://github.com/prohand/gladys-culligan/issues).
 
 ## Install
 
