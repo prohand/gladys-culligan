@@ -128,6 +128,12 @@ export function createCulliganService(gladys, { fetch, now = Date.now } = {}) {
         ]);
       }
 
+      if (!entry) {
+        // Removed from the Culligan account: shown unreachable, nothing to read.
+        logger.warn('A softener created in Gladys is no longer on the Culligan account');
+        return latest.get(serial) ?? null;
+      }
+
       if (online) {
         // Ask the softener to push fresh telemetry, like the mobile app does.
         // The push is asynchronous: the read below returns the last pushed

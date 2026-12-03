@@ -31,16 +31,21 @@ pushing.
 ## Architecture
 
 ```
-index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
+index.js                          entry point: creates the SDK client, src/app.js, connect()
+src/app.js                        SDK wiring: every handler, registered before connect()
+src/culligan.js                   Culligan IoT cloud client (login, token refresh, registry, data, commands)
+src/softener.js                   softener datapoints -> readings (gallons -> liters, mode)
+src/service.js                    state between polls: client, registry, last readings, events
+src/devices/index.js              discovery, poller, command dispatch
+src/devices/softener.js           the softener device (features, external ids, states)
+src/triggers.js                   scene triggers (manifest `scene_triggers`), fired on transitions
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
 src/widgets.js                    dashboard widget handlers (manifest `widgets`)
+src/messages.js                   user-facing texts (en, fr, de, es)
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
-test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+docs/{en,fr,de,es}.md             user documentation, re-hosted by Gladys (mandatory)
+test/                             node --test, against the SDK's fake Gladys and test/fakeCulligan.js
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 

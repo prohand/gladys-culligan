@@ -193,3 +193,15 @@ test('the password and the tokens never reach the logs', async (t) => {
   assert.ok(!output.includes(PASSWORD), 'the password is never logged');
   assert.ok(!output.includes('access-'), 'the access tokens are never logged');
 });
+
+test('a softener removed from the Culligan account is shown unreachable, not an error', async () => {
+  const { gladys, cloud, clock } = await start();
+  const [device] = gladys.fake.discoveredDevices;
+  cloud.devices.length = 0;
+  clock.advance(60_000); // past the registry cache
+  const ack = await gladys.fake.poll(device);
+  assert.equal(ack.success, true);
+  assert.equal(gladys.fake.transports.at(-1).transport, DEVICE_TRANSPORTS.UNREACHABLE);
+  assert.ok(!cloud.calls.some((call) => call.path.startsWith('/device/data')));
+  assert.deepEqual(gladys.fake.connectionStatus, { connected: true });
+});
