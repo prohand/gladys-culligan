@@ -3,79 +3,140 @@
   "type": "device",
   "name": "Culligan",
   "description": {
-    "en": "Adoucisseurs Culligan",
-    "fr": "Intégration Culligan pour Gladys Assistant.",
-    "de": "Culligan-Integration für Gladys Assistant.",
-    "es": "Integración de Culligan para Gladys Assistant."
+    "en": "Monitor and control your Culligan water softeners: salt, water use, vacation mode.",
+    "fr": "Suivez et pilotez vos adoucisseurs Culligan : sel, consommation d'eau, mode vacances.",
+    "de": "Culligan-Wasserenthärter überwachen und steuern: Salz, Wasserverbrauch, Urlaubsmodus.",
+    "es": "Supervise y controle sus descalcificadores Culligan: sal, consumo de agua, vacaciones."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-culligan:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-culligan/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Culligan Connect account",
+        "fr": "Compte Culligan Connect",
+        "de": "Culligan-Connect-Konto",
+        "es": "Cuenta Culligan Connect"
       },
-      "links": [
+      "description": {
+        "en": "Your softener must first be set up in the Culligan Connect mobile app. Enter the e-mail and password of that app: Gladys reads the softener through the Culligan cloud.",
+        "fr": "Votre adoucisseur doit d'abord être installé dans l'application mobile Culligan Connect. Saisissez l'e-mail et le mot de passe de cette application : Gladys lit l'adoucisseur via le cloud Culligan.",
+        "de": "Ihr Enthärter muss zuerst in der mobilen App Culligan Connect eingerichtet sein. Geben Sie die E-Mail und das Passwort dieser App ein: Gladys liest den Enthärter über die Culligan-Cloud.",
+        "es": "Su descalcificador debe estar configurado primero en la aplicación móvil Culligan Connect. Introduzca el correo y la contraseña de esa aplicación: Gladys lee el descalcificador a través de la nube de Culligan."
+      }
+    },
+    {
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
+      },
+      "description": {
+        "en": "E-mail of your Culligan Connect account.",
+        "fr": "E-mail de votre compte Culligan Connect.",
+        "de": "E-Mail Ihres Culligan-Connect-Kontos.",
+        "es": "Correo de su cuenta Culligan Connect."
+      },
+      "placeholder": {
+        "en": "e.g. me@example.com",
+        "fr": "ex. moi@exemple.fr",
+        "de": "z. B. ich@beispiel.de",
+        "es": "p. ej. yo@ejemplo.es"
+      },
+      "required": true
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": true
+    },
+    {
+      "key": "source_units",
+      "type": "select",
+      "label": {
+        "en": "Units reported by the softener",
+        "fr": "Unités de l'adoucisseur",
+        "de": "Einheiten des Enthärters",
+        "es": "Unidades del descalcificador"
+      },
+      "description": {
+        "en": "Culligan Connect softeners report US gallons: keep \"Gallons\" unless the volumes shown in Gladys are 3.8 times too high.",
+        "fr": "Les adoucisseurs Culligan Connect envoient des gallons US : gardez « Gallons » sauf si les volumes affichés dans Gladys sont 3,8 fois trop grands.",
+        "de": "Culligan-Connect-Enthärter melden US-Gallonen: Behalten Sie „Gallonen“, außer die Volumen in Gladys sind 3,8-mal zu hoch.",
+        "es": "Los descalcificadores Culligan Connect envían galones US: mantenga «Galones» salvo si los volúmenes en Gladys son 3,8 veces demasiado altos."
+      },
+      "required": false,
+      "default": "imperial",
+      "options": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "value": "imperial",
+          "label": {
+            "en": "Gallons (converted to liters)",
+            "fr": "Gallons (convertis en litres)",
+            "de": "Gallonen (in Liter umgerechnet)",
+            "es": "Galones (convertidos a litros)"
+          }
+        },
+        {
+          "value": "metric",
+          "label": {
+            "en": "Liters",
+            "fr": "Litres",
+            "de": "Liter",
+            "es": "Litros"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
+      "key": "salt_alert_percent",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Low salt alert (%)",
+        "fr": "Alerte sel bas (%)",
+        "de": "Salzwarnung (%)",
+        "es": "Alerta de sal baja (%)"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "The \"Salt level low\" scene trigger fires when the salt level drops below this value.",
+        "fr": "Le déclencheur de scène « Niveau de sel bas » se déclenche quand le niveau de sel passe sous cette valeur.",
+        "de": "Der Szenenauslöser „Salzstand niedrig“ wird ausgelöst, wenn der Salzstand unter diesen Wert fällt.",
+        "es": "El disparador de escena «Nivel de sal bajo» se activa cuando el nivel de sal baja de este valor."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 20,
+      "min": 1,
+      "max": 100
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the softeners are read from the Culligan cloud, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des adoucisseurs sur le cloud Culligan, en secondes (une minute minimum).",
+        "de": "Wie oft die Enthärter aus der Culligan-Cloud gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de los descalcificadores en la nube de Culligan, en segundos (un minuto como mínimo)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +146,597 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "salt_low",
+      "label": {
+        "en": "Salt level low",
+        "fr": "Niveau de sel bas",
+        "de": "Salzstand niedrig",
+        "es": "Nivel de sal bajo"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The salt level of a softener dropped below the alert threshold of the configuration.",
+        "fr": "Le niveau de sel d'un adoucisseur est passé sous le seuil d'alerte de la configuration.",
+        "de": "Der Salzstand eines Enthärters ist unter die Warnschwelle der Konfiguration gefallen.",
+        "es": "El nivel de sal de un descalcificador bajó del umbral de alerta de la configuración."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärter",
+            "es": "Descalcificador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "salt_level",
+          "type": "number",
+          "label": {
+            "en": "Salt level (%)",
+            "fr": "Niveau de sel (%)",
+            "de": "Salzstand (%)",
+            "es": "Nivel de sal (%)"
+          }
         },
         {
-          "key": "target",
+          "key": "salt_days_remaining",
+          "type": "number",
+          "label": {
+            "en": "Days of salt left",
+            "fr": "Jours de sel restants",
+            "de": "Verbleibende Salztage",
+            "es": "Días de sal restantes"
+          }
+        }
+      ]
+    },
+    {
+      "key": "regeneration_done",
+      "label": {
+        "en": "Regeneration done",
+        "fr": "Régénération effectuée",
+        "de": "Regeneration durchgeführt",
+        "es": "Regeneración realizada"
+      },
+      "description": {
+        "en": "A softener recorded a new regeneration of its resin.",
+        "fr": "Un adoucisseur a enregistré une nouvelle régénération de sa résine.",
+        "de": "Ein Enthärter hat eine neue Regeneration seines Harzes erfasst.",
+        "es": "Un descalcificador registró una nueva regeneración de su resina."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärter",
+            "es": "Descalcificador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "last_regeneration",
+          "type": "string",
+          "label": {
+            "en": "Regeneration date",
+            "fr": "Date de la régénération",
+            "de": "Datum der Regeneration",
+            "es": "Fecha de la regeneración"
+          }
+        },
+        {
+          "key": "total_regenerations",
+          "type": "number",
+          "label": {
+            "en": "Total regenerations",
+            "fr": "Total des régénérations",
+            "de": "Regenerationen gesamt",
+            "es": "Total de regeneraciones"
+          }
+        }
+      ]
+    },
+    {
+      "key": "mode_changed",
+      "label": {
+        "en": "Mode changed",
+        "fr": "Mode changé",
+        "de": "Modus geändert",
+        "es": "Modo cambiado"
+      },
+      "description": {
+        "en": "A softener switched between softening, vacation and bypass outside Gladys (app, softener).",
+        "fr": "Un adoucisseur est passé entre adoucissement, vacances et bypass hors de Gladys (application, appareil).",
+        "de": "Ein Enthärter wechselte außerhalb von Gladys (App, Gerät) zwischen Enthärtung, Urlaub und Bypass.",
+        "es": "Un descalcificador cambió entre descalcificación, vacaciones y bypass fuera de Gladys (app, aparato)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärter",
+            "es": "Descalcificador"
+          }
+        },
+        {
+          "key": "mode",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "softening",
+              "label": {
+                "en": "Softening",
+                "fr": "Adoucissement",
+                "de": "Enthärtung",
+                "es": "Descalcificación"
+              }
+            },
+            {
+              "value": "vacation",
+              "label": {
+                "en": "Vacation",
+                "fr": "Vacances",
+                "de": "Urlaub",
+                "es": "Vacaciones"
+              }
+            },
+            {
+              "value": "bypass",
+              "label": {
+                "en": "Bypass",
+                "fr": "Bypass",
+                "de": "Bypass",
+                "es": "Bypass"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "mode",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          }
+        },
+        {
+          "key": "previous_mode",
+          "type": "string",
+          "label": {
+            "en": "Previous mode",
+            "fr": "Mode précédent",
+            "de": "Vorheriger Modus",
+            "es": "Modo anterior"
+          }
+        }
+      ]
+    },
+    {
+      "key": "error_detected",
+      "label": {
+        "en": "Softener error",
+        "fr": "Erreur de l’adoucisseur",
+        "de": "Enthärter-Fehler",
+        "es": "Error del descalcificador"
+      },
+      "description": {
+        "en": "A softener reports a new error code.",
+        "fr": "Un adoucisseur signale un nouveau code d’erreur.",
+        "de": "Ein Enthärter meldet einen neuen Fehlercode.",
+        "es": "Un descalcificador indica un nuevo código de error."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärter",
+            "es": "Descalcificador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "error",
+          "type": "string",
+          "label": {
+            "en": "Error code",
+            "fr": "Code d'erreur",
+            "de": "Fehlercode",
+            "es": "Código de error"
+          }
+        }
+      ]
+    },
+    {
+      "key": "connection_changed",
+      "label": {
+        "en": "Softener online / offline",
+        "fr": "Adoucisseur en ligne / hors ligne",
+        "de": "Enthärter online / offline",
+        "es": "Descalcificador en línea / sin conexión"
+      },
+      "description": {
+        "en": "A softener lost or regained its connection to the Culligan cloud.",
+        "fr": "Un adoucisseur a perdu ou retrouvé sa connexion au cloud Culligan.",
+        "de": "Ein Enthärter hat seine Verbindung zur Culligan-Cloud verloren oder wiedererlangt.",
+        "es": "Un descalcificador perdió o recuperó su conexión con la nube de Culligan."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärter",
+            "es": "Descalcificador"
+          }
+        },
+        {
+          "key": "state",
+          "type": "multi_select",
+          "label": {
+            "en": "Connection",
+            "fr": "Connexion",
+            "de": "Verbindung",
+            "es": "Conexión"
+          },
+          "options": [
+            {
+              "value": "online",
+              "label": {
+                "en": "Online",
+                "fr": "En ligne",
+                "de": "Online",
+                "es": "En línea"
+              }
+            },
+            {
+              "value": "offline",
+              "label": {
+                "en": "Offline",
+                "fr": "Hors ligne",
+                "de": "Offline",
+                "es": "Sin conexión"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Connection",
+            "fr": "Connexion",
+            "de": "Verbindung",
+            "es": "Conexión"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_vacation_mode",
+      "label": {
+        "en": "Softener vacation mode",
+        "fr": "Mode vacances de l’adoucisseur",
+        "de": "Urlaubsmodus des Enthärters",
+        "es": "Modo vacaciones del descalcificador"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Turn the vacation mode of a softener on or off.",
+        "fr": "Active ou désactive le mode vacances d'un adoucisseur.",
+        "de": "Schaltet den Urlaubsmodus eines Enthärters ein oder aus.",
+        "es": "Activa o desactiva el modo vacaciones de un descalcificador."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärter",
+            "es": "Descalcificador"
+          },
+          "required": true
+        },
+        {
+          "key": "enabled",
+          "type": "boolean",
+          "label": {
+            "en": "Vacation mode on",
+            "fr": "Mode vacances activé",
+            "de": "Urlaubsmodus an",
+            "es": "Modo vacaciones activado"
+          },
+          "default": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "vacation_mode",
+          "type": "boolean",
+          "label": {
+            "en": "Vacation mode",
+            "fr": "Mode vacances",
+            "de": "Urlaubsmodus",
+            "es": "Modo vacaciones"
+          }
+        }
+      ]
+    },
+    {
+      "key": "start_bypass",
+      "label": {
+        "en": "Start the softener bypass",
+        "fr": "Activer le bypass de l'adoucisseur",
+        "de": "Bypass des Enthärters starten",
+        "es": "Activar el bypass del descalcificador"
+      },
+      "description": {
+        "en": "Let untreated water through (watering, filling a pool): permanent, or for 1 to 90 minutes.",
+        "fr": "Laisse passer l'eau non traitée (arrosage, piscine) : permanent, ou pendant 1 à 90 minutes.",
+        "de": "Lässt unbehandeltes Wasser durch (Bewässerung, Pool): dauerhaft oder für 1 bis 90 Minuten.",
+        "es": "Deja pasar agua sin tratar (riego, piscina): permanente, o durante 1 a 90 minutos."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärter",
+            "es": "Descalcificador"
+          },
+          "required": true
+        },
+        {
+          "key": "duration_minutes",
+          "type": "number",
+          "label": {
+            "en": "Duration (min, 0 = permanent)",
+            "fr": "Durée (min, 0 = permanent)",
+            "de": "Dauer (Min., 0 = dauerhaft)",
+            "es": "Duración (min, 0 = permanente)"
+          },
+          "default": 0,
+          "min": 0,
+          "max": 90
+        }
+      ],
+      "outputs": [
+        {
+          "key": "bypass",
+          "type": "boolean",
+          "label": {
+            "en": "Bypass on",
+            "fr": "Bypass actif",
+            "de": "Bypass aktiv",
+            "es": "Bypass activo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stop_bypass",
+      "label": {
+        "en": "Stop the softener bypass",
+        "fr": "Arrêter le bypass de l'adoucisseur",
+        "de": "Bypass des Enthärters beenden",
+        "es": "Detener el bypass del descalcificador"
+      },
+      "description": {
+        "en": "Send the water through the softener again.",
+        "fr": "Refait passer l'eau par l'adoucisseur.",
+        "de": "Leitet das Wasser wieder durch den Enthärter.",
+        "es": "Vuelve a pasar el agua por el descalcificador."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärter",
+            "es": "Descalcificador"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "bypass",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Bypass on",
+            "fr": "Bypass actif",
+            "de": "Bypass aktiv",
+            "es": "Bypass activo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_softener",
+      "label": {
+        "en": "Refresh a softener",
+        "fr": "Rafraîchir un adoucisseur",
+        "de": "Enthärter aktualisieren",
+        "es": "Actualizar un descalcificador"
+      },
+      "description": {
+        "en": "Read the softener now and give its values to the next actions of the scene.",
+        "fr": "Lit l'adoucisseur tout de suite et donne ses valeurs aux actions suivantes de la scène.",
+        "de": "Liest den Enthärter sofort und gibt seine Werte an die nächsten Aktionen der Szene weiter.",
+        "es": "Lee el descalcificador ahora y pasa sus valores a las siguientes acciones de la escena."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärter",
+            "es": "Descalcificador"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "salt_level",
+          "type": "number",
+          "label": {
+            "en": "Salt level (%)",
+            "fr": "Niveau de sel (%)",
+            "de": "Salzstand (%)",
+            "es": "Nivel de sal (%)"
+          }
+        },
+        {
+          "key": "salt_days_remaining",
+          "type": "number",
+          "label": {
+            "en": "Days of salt left",
+            "fr": "Jours de sel restants",
+            "de": "Verbleibende Salztage",
+            "es": "Días de sal restantes"
+          }
+        },
+        {
+          "key": "soft_water_remaining",
+          "type": "number",
+          "label": {
+            "en": "Soft water left (L)",
+            "fr": "Eau douce restante (L)",
+            "de": "Weichwasser übrig (L)",
+            "es": "Agua blanda restante (L)"
+          }
+        },
+        {
+          "key": "water_today",
+          "type": "number",
+          "label": {
+            "en": "Water used today (L)",
+            "fr": "Eau consommée aujourd'hui (L)",
+            "de": "Wasser heute (L)",
+            "es": "Agua usada hoy (L)"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          }
+        },
+        {
+          "key": "online",
+          "type": "boolean",
+          "label": {
+            "en": "Online",
+            "fr": "En ligne",
+            "de": "Online",
+            "es": "En línea"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "softener",
+      "label": {
+        "en": "Culligan softener",
+        "fr": "Adoucisseur Culligan",
+        "de": "Culligan-Enthärter",
+        "es": "Descalcificador Culligan"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Salt, soft water left, water used today, mode, regenerations and shortcuts.",
+        "fr": "Sel, eau douce restante, consommation du jour, mode, régénérations et raccourcis.",
+        "de": "Salz, Weichwasser übrig, Wasser heute, Modus, Regenerationen und Schnellzugriffe.",
+        "es": "Sal, agua blanda restante, consumo del día, modo, regeneraciones y accesos directos."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 30,
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärter",
+            "es": "Descalcificador"
+          },
+          "description": {
+            "en": "Leave empty to show the first softener of the account.",
+            "fr": "Laissez vide pour afficher le premier adoucisseur du compte.",
+            "de": "Leer lassen, um den ersten Enthärter des Kontos anzuzeigen.",
+            "es": "Déjelo vacío para mostrar el primer descalcificador de la cuenta."
+          }
+        }
+      ]
     }
   ]
 }
